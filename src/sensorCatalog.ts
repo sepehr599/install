@@ -1,7 +1,7 @@
 export interface SensorCatalogItem {
   serial: string
   dtNs: number
-  lengthM: number
+  lengthM?: number
   /** Duplicate rows in the supplied source table had conflicting dt values. */
   dtNsAlternatives?: number[]
 }
