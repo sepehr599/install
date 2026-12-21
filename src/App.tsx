@@ -442,14 +442,14 @@ function SensorSerialField({value,onChange}:{value:string;onChange:(value:string
  return <label className="sensor-field">Serial سنسور
   {mode==='catalog'?<>
    <div className="sensor-search-area"><div className="sensor-search-shell"><span>TM</span><input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="بخشی از شماره را وارد کنید" value={query} onFocus={()=>setOpen(true)} onChange={e=>{const q=toEnglishDigits(e.target.value).replace(/\D/g,'');setQuery(q);setOpen(true);if(normalizeSensorSerial(q)!==normalizeSensorSerial(value))onChange('')}}/><Search size={16}/></div>
-   {open&&<div className="sensor-search-results" role="listbox">{matches.length?matches.map(item=><button type="button" key={item.serial} className={normalizeSensorSerial(value)===item.serial?'selected':''} onClick={()=>choose(item.serial)}><strong dir="ltr">{item.serial}</strong><small>dt: {item.dtNs} ns • Length: {item.lengthM} m</small></button>):<div className="sensor-no-results">شناسه‌ای با این بخش پیدا نشد؛ می‌توانید شماره را دستی وارد کنید.</div>}</div>}</div>
+   {open&&<div className="sensor-search-results" role="listbox">{matches.length?matches.map(item=><button type="button" key={item.serial} className={normalizeSensorSerial(value)===item.serial?'selected':''} onClick={()=>choose(item.serial)}><strong dir="ltr">{item.serial}</strong><small>dt: {item.dtNs} ns{item.lengthM != null ? ` • Length: ${item.lengthM} m` : ' • طول ثبت نشده'}</small></button>):<div className="sensor-no-results">شناسه‌ای با این بخش پیدا نشد؛ می‌توانید شماره را دستی وارد کنید.</div>}</div>}</div>
    <button type="button" className="field-toggle" onClick={()=>{setMode('manual');setOpen(false)}}>ورود دستی</button>
   </>:<>
    <div className="sensor-manual-shell"><span>TM</span><input type="text" inputMode="numeric" pattern="[0-9]*" placeholder="فقط بخش عددی سریال" value={normalizeSensorSerial(value).replace(/^TM/,'')} onChange={e=>onChange(normalizeSensorSerial(e.target.value))}/></div>
    <small className="sensor-help">پیشوند TM به‌صورت خودکار به سریال اضافه می‌شود.</small>
    <button type="button" className="field-toggle" onClick={()=>{setMode('catalog');setQuery(normalizeSensorSerial(value).replace(/^TM/,''));setOpen(true)}}>انتخاب از فهرست سنسورها</button>
   </>}
-  {value&&<div className="sensor-selection-summary"><bdi dir="ltr">{normalizeSensorSerial(value)}</bdi>{selected&&<span>dt: {selected.dtNs} ns • Length: {selected.lengthM} m</span>}</div>}
+  {value&&<div className="sensor-selection-summary"><bdi dir="ltr">{normalizeSensorSerial(value)}</bdi>{selected&&<span>dt: {selected.dtNs} ns{selected.lengthM != null ? ` • Length: ${selected.lengthM} m` : ' • طول ثبت نشده'}</span>}</div>}
   {selected?.dtNsAlternatives?.length&&<div className="notice sensor-data-warning">توجه: برای این شناسه در جدول دو مقدار dt ثبت شده است: {selected.dtNs} و {selected.dtNsAlternatives.join(' و ')} ns. فعلاً مقدار ردیف اول ({selected.dtNs} ns) استفاده می‌شود.</div>}
  </label>
 }
