@@ -66,6 +66,25 @@ export const SENSOR_CATALOG: SensorCatalogItem[] = [
   { serial: 'TM00041206', dtNs: 1.4, lengthM: 5 },
   { serial: 'TM00041196', dtNs: -0.5, lengthM: 5 },
   { serial: 'TM00016094', dtNs: -0.2, lengthM: 10 },
+
+  { serial: 'TM00016098', dtNs: -0.6, lengthM: 10 },
+  { serial: 'TM00042814', dtNs: 1.1, lengthM: 20 },
+  { serial: 'TM00042834', dtNs: -0.2, lengthM: 20 },
+  { serial: 'TM00042888', dtNs: -0.2, lengthM: 5 },
+  { serial: 'TM00042856', dtNs: 0.1, lengthM: 5 },
+  { serial: 'TM00042820', dtNs: -0.5, lengthM: 5 },
+  { serial: 'TM00042851', dtNs: 0.4, lengthM: 10 },
+  { serial: 'TM00042862', dtNs: 0.5 },
+  { serial: 'TM00042845', dtNs: -0.1 },
+  { serial: 'TM00042846', dtNs: -1.9 },
+  { serial: 'TM00042825', dtNs: -0.7 },
+  { serial: 'TM00042879', dtNs: -2.8 },
+  { serial: 'TM00042823', dtNs: -0.5 },
+  { serial: 'TM00042829', dtNs: 0.9 },
+  { serial: 'TM00042863', dtNs: 1.1 },
+  { serial: 'TM00042855', dtNs: 0.5 },
+  { serial: 'TM00042839', dtNs: -0.8 },
+  { serial: 'TM00042861', dtNs: 0.3 },
 ]
 
 export function normalizeSensorSerial(value: string): string {
